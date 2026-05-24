@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>分数の体積アトリエ</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="分数と体積図">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">分数 × 分数 × 分数</p>
+            <h1>体積で見る分数のかけ算</h1>
+          </div>
+          <button class="reset-view" id="resetView" type="button">最初の視点に戻る</button>
+        </header>
+
+        <section class="fraction-panel" aria-label="分数を決める">
+          <article class="fraction-card active" data-target="width" tabindex="0">
+            <div class="card-title">
+              <span class="color-dot dot-width"></span>
+              <span>よこ</span>
+            </div>
+            <div class="fraction-inputs">
+              <input id="wNum" aria-label="よこの分子" inputmode="numeric" min="1" max="100" type="number" value="3" />
+              <span class="fraction-line"></span>
+              <input id="wDen" aria-label="よこの分母" inputmode="numeric" min="1" max="100" type="number" value="4" />
+            </div>
+          </article>
+
+          <article class="fraction-card" data-target="depth" tabindex="0">
+            <div class="card-title">
+              <span class="color-dot dot-depth"></span>
+              <span>たて</span>
+            </div>
+            <div class="fraction-inputs">
+              <input id="dNum" aria-label="たての分子" inputmode="numeric" min="1" max="100" type="number" value="2" />
+              <span class="fraction-line"></span>
+              <input id="dDen" aria-label="たての分母" inputmode="numeric" min="1" max="100" type="number" value="3" />
+            </div>
+          </article>
+
+          <article class="fraction-card" data-target="height" tabindex="0">
+            <div class="card-title">
+              <span class="color-dot dot-height"></span>
+              <span>高さ</span>
+            </div>
+            <div class="fraction-inputs">
+              <input id="hNum" aria-label="高さの分子" inputmode="numeric" min="1" max="100" type="number" value="5" />
+              <span class="fraction-line"></span>
+              <input id="hDen" aria-label="高さの分母" inputmode="numeric" min="1" max="100" type="number" value="6" />
+            </div>
+          </article>
+
+          <article class="fraction-card answer-card" data-target="answer" tabindex="0">
+            <div class="card-title">
+              <span class="color-dot dot-answer"></span>
+              <span>重なり</span>
+            </div>
+            <p class="answer" id="answerText">5/12</p>
+          </article>
+        </section>
+
+        <section class="diagram-area" aria-label="体積図">
+          <div class="scene-hint">図を指で動かすと回転します</div>
+          <div class="scene" id="scene">
+            <svg id="volumeSvg" class="volume-svg" role="img" aria-label="1の立方体をもとにした体積図">
+              <g id="volumeLayer"></g>
+            </svg>
+          </div>
+        </section>
+
+        <footer class="thinking-strip" aria-live="polite">
+          <span id="focusText">よこは、1の長さのうち 3/4 を使っています。</span>
+          <span id="productText">3/4 × 2/3 × 5/6 = 5/12</span>
+        </footer>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
